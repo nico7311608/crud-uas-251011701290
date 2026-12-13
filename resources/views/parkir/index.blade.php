@@ -22,7 +22,7 @@
                         <td>PK-{{ str_pad($p->id_parkir, 4, '0', STR_PAD_LEFT) }}</td>
                         <td>
                             @if ($p->gambar)
-                                <img src="{{ asset('storage/'.$p->gambar) }}" width="70" class="rounded">
+                                <img src="{{ $p->gambar_url }}" width="70" class="rounded">
                             @else <span class="text-muted">-</span> @endif
                         </td>
                         <td class="fw-bold">{{ $p->nomor_plat }}</td>

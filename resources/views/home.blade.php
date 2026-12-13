@@ -131,7 +131,7 @@
                  data-teks="{{ strtolower($p->nomor_plat.' '.$p->nama_pemilik) }}">
                 <div class="card vehicle-card h-100 border-0 shadow-sm">
                     <div class="position-relative">
-                        <img src="{{ $p->gambar ? asset('storage/'.$p->gambar) : 'https://placehold.co/400x250?text=No+Image' }}"
+                        <img src="{{ $p->gambar_url ?? 'https://placehold.co/400x250?text=No+Image' }}"
                              class="card-img-top vehicle-img" alt="{{ $p->nomor_plat }}">
                         @if ($p->jam_keluar)
                             <span class="badge bg-secondary status-badge">Sudah keluar</span>

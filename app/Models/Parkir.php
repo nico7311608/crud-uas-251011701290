@@ -18,4 +18,19 @@ class Parkir extends Model
         'jam_masuk'  => 'datetime',
         'jam_keluar' => 'datetime',
     ];
+
+    public function getGambarUrlAttribute(): ?string
+    {
+        if (!$this->gambar) {
+            return null;
+        }
+
+        // Lokal: file di storage (lewat storage:link)
+        if (file_exists(public_path('storage/' . $this->gambar))) {
+            return asset('storage/' . $this->gambar);
+        }
+
+        // Online: salinan di public/img
+        return asset('img/' . $this->gambar);
+    }
 }

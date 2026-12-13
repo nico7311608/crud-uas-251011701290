@@ -42,7 +42,7 @@
                class="form-control @error('gambar') is-invalid @enderror">
         @error('gambar') <div class="invalid-feedback">{{ $message }}</div> @enderror
         @if ($p?->gambar)
-            <img src="{{ asset('storage/'.$p->gambar) }}" width="120" class="mt-2 rounded">
+            <img src="{{ $p->gambar_url }}" width="120" class="mt-2 rounded">
         @endif
     </div>
 </div>
